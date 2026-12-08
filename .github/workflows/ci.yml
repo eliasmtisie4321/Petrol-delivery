@@ -1,0 +1,74 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Install, lint, typecheck, migrate, test, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: hoodtohood
+          POSTGRES_PASSWORD: hoodtohood_ci_only
+          POSTGRES_DB: hoodtohood_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U hoodtohood"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      # Throwaway CI-only database credentials; not a secret.
+      DATABASE_URL: postgres://hoodtohood:hoodtohood_ci_only@localhost:5432/hoodtohood_test
+      DATABASE_SSL: 'false'
+      NODE_ENV: test
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install (lockfile)
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Format check
+        run: npm run format:check
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Apply migrations
+        run: npx node-pg-migrate up --migrations-dir database/migrations --migration-file-language sql
+
+      - name: Verify migrations are reversible
+        run: |
+          npx node-pg-migrate down 0 --migrations-dir database/migrations --migration-file-language sql
+          npx node-pg-migrate up --migrations-dir database/migrations --migration-file-language sql
+
+      - name: Unit and integration tests
+        run: npm test
+
+      - name: Production build
+        run: npm run build

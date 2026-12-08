@@ -1518,9 +1518,9 @@ If a question blocks the current phase, stop that work and ask the owner. Contin
 
 | ID | Phase affected | Question / missing input | Why it matters | Status |
 |---|---|---|---|---|
-| QHTH-001 | Phase 1 | Where is the GitHub repository, and does it already contain application code? | The agent must preserve existing work and inspect the correct repository. | Open |
-| QHTH-002 | Phase 1 | What is the latest approved HoodToHood PRD? | The mentor's workflow requires `docs/PRD.md`; the PRD was not included with the supplied screenshots. | Open |
-| QHTH-003 | Phase 1 | Which framework, database, hosting provider, and package manager have already been selected, if any? | Avoid replacing existing technical decisions or scaffolding. | Open |
+| QHTH-001 | Phase 1 | Where is the GitHub repository, and does it already contain application code? | The agent must preserve existing work and inspect the correct repository. | Answered |
+| QHTH-002 | Phase 1 | What is the latest approved HoodToHood PRD? | The mentor's workflow requires `docs/PRD.md`; the PRD was not included with the supplied screenshots. | Answered |
+| QHTH-003 | Phase 1 | Which framework, database, hosting provider, and package manager have already been selected, if any? | Avoid replacing existing technical decisions or scaffolding. | Answered |
 | QHTH-004 | Phase 4 | Which South African launch area and service-area boundaries should be enabled first? | Address eligibility and dispatch coverage depend on real operating areas. | Open |
 | QHTH-005 | Phase 4–5 | Which fuel grades and minimum/maximum order volumes are supported? | Validation, pricing, and partner fulfilment depend on these limits. | Open |
 | QHTH-006 | Phase 5 | What is the approved pricing source, delivery-fee model, quote expiry, and tax treatment? | The screenshots contain illustrative prices and must not be treated as production pricing. | Open |
@@ -1529,7 +1529,9 @@ If a question blocks the current phase, stop that work and ask the owner. Contin
 | QHTH-009 | Phase 7 | Is live GPS tracking required for the first release, or are verified status updates sufficient? | The tracking screen must not imply live location tracking if it is not implemented. | Open |
 | QHTH-010 | Phase 1–9 | Which mapping, messaging, notification, and payment providers are approved? | External integrations require credentials, configuration, and provider-specific implementation. | Open |
 | QHTH-011 | Phase 9 | Is mechanic enquiry part of the first release or a later release? | This is a secondary feature and should not delay the core fuel-delivery milestone. | Open |
-| QHTH-012 | Phase 1 | What deployment environments and production domain should be used? | Deployment and environment configuration must match the owner's setup. | Open |
+| QHTH-012 | Phase 1 | What deployment environments and production domain should be used? | Deployment and environment configuration must match the owner's setup. | Partly answered (production domain open) |
+| QHTH-013 | Phase 10 (before any real personal data) | Which hosting region is approved for production personal data under POPIA s72? Supabase has no African region; dev/preview use London with fake data only. | Cross-border transfer of customer personal information needs a lawful basis and specialist review. | Open |
+| QHTH-014 | Phase 7 | Which real-time mechanism should order updates use, given that Vercel serverless functions cannot hold WebSocket connections? | Determines the Phase 7 architecture: a managed real-time service, polling, or a separate long-running host. | Open |
 
 ### 18.3 Decision log
 
@@ -1537,7 +1539,11 @@ Do not remove answered questions. Change their status to Answered and record the
 
 | Date | Question ID | Owner decision | Recorded by |
 |---|---|---|---|
-| Pending | — | No owner decisions recorded yet. | — |
+| 2026-12-08 | QHTH-001 | Repository is `github.com/eliasmtisie4321/Petrol-delivery`, with no prior application code. Development moved to `C:\dev\Petrol-delivery` because the original drive is FAT32 and cannot hold npm workspace symlinks. | Claude (Phase 1) |
+| 2026-12-08 | QHTH-002 | The supplied `PRD.md` (draft) is the working PRD; moved to `docs/PRD.md`. | Claude (Phase 1) |
+| 2026-12-08 | — (§7.3) | Stitch exports mapped to plan IDs: s1→S1, s2→S2, s3→S3, s4→S4, s6_order_details→S5, s7_profile_and_help→S6, s8→P1, s9→A1, s10→M1. Originals kept in `Stitch designs/`. | Claude (Phase 1) |
+| 2026-12-08 | QHTH-003 | npm workspaces; Vite + React + TS + Tailwind; Express + TS; node-pg-migrate (SQL); Vitest/Supertest; ESLint/Prettier; GitHub Actions. Database: Supabase Postgres used as plain Postgres behind the API. See `docs/decisions/0001-phase-1-stack.md`. | Claude (Phase 1) |
+| 2026-12-08 | QHTH-012 | Hosting: Vercel for client and API (serverless). Dev/preview database: Supabase project `hoodtohood-dev`, eu-west-2 (London), fake data only. Production project and domain to be decided before launch. | Claude (Phase 1) |
 
 ### 18.4 Scope change requests
 

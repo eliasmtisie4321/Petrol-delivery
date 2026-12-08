@@ -1,0 +1,48 @@
+@import 'tailwindcss';
+
+/*
+ * HoodToHood design tokens, from the Stitch design system
+ * ("Stitch designs/.../hoodtohood_operational_flow/DESIGN.md").
+ */
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --color-primary: #0d7685;
+  --color-primary-pressed: #0a5d69;
+  --color-on-primary: #ffffff;
+  --color-secondary-900: #0f2d4a; /* headings, numeric emphasis */
+  --color-on-surface: #1e293b; /* body text */
+  --color-on-surface-variant: #3e484b;
+  --color-outline: #6e797b;
+  --color-placeholder: #64748b;
+  --color-border: #e2e8f0;
+  --color-surface: #ffffff;
+  --color-surface-container-low: #f0f3ff;
+  --color-chip: #f1f5f9;
+  --color-error: #b91c1c;
+  --color-success: #047857;
+  --color-success-container: #ecfdf5;
+
+  --radius: 0.25rem;
+  --radius-lg: 0.5rem;
+
+  --shadow-elevated: 0 4px 12px -2px rgb(15 45 74 / 0.08);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-on-surface);
+    background: var(--color-surface);
+    /* 16px baseline prevents iOS input auto-zoom. */
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    color: var(--color-secondary-900);
+    letter-spacing: -0.015em;
+  }
+}
