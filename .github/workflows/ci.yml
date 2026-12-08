@@ -42,6 +42,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Check that no local environment files are committed
+        run: |
+          leaked=$(git ls-files | grep -E '(^|/)\.env($|\.)' | grep -vE '\.example$' || true)
+          if [ -n "$leaked" ]; then
+            echo "Environment files must never be committed:"
+            echo "$leaked"
+            exit 1
+          fi
+          test ! -e .vercel || { echo '.vercel/ must never be committed.'; exit 1; }
+
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
