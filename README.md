@@ -42,8 +42,8 @@ Decision record: [`docs/decisions/0001-phase-1-stack.md`](docs/decisions/0001-ph
 
 ```bash
 npm ci                      # install every workspace from the lockfile
-cp .env.example .env        # then fill in DATABASE_URL (and DATABASE_SSL=true for Supabase)
-npm run db:migrate          # apply database migrations
+cp .env.example .env        # then fill in DATABASE_URL and MIGRATION_DATABASE_URL
+npm run db:migrate          # apply database migrations (as MIGRATION_DATABASE_URL)
 npm run dev                 # API on :4000, client on :5173 (proxies /api to the API)
 ```
 
@@ -62,7 +62,7 @@ successfully.
 | `npm test`                        | Unit and integration tests (database tests need `DATABASE_URL`) |
 | `npm run build`                   | Production build: `server/dist` and `client/dist`               |
 | `npm run check`                   | Everything CI runs, in order                                    |
-| `npm run db:migrate`              | Apply pending migrations (see `database/README.md`)             |
+| `npm run db:migrate`              | Apply pending migrations as the migrator role (see `database/`) |
 | `npm run smoke -- <url>`          | Deployment smoke test against a deployed environment            |
 
 ## Environments
@@ -80,15 +80,15 @@ in a `VITE_*` variable ends up in public browser code.
 ### Vercel configuration
 
 `vercel.json` builds the whole repository, serves `client/dist` as static files, and routes
-`/api/*` to `api/index.js` (the compiled Express app). Set these environment variables in the
-Vercel project:
+`/api/*` to `api/index.js` (the compiled Express app). The function runs in `lhr1` (London),
+next to the Supabase database. Set these environment variables in the Vercel project:
 
-| Variable       | Preview                         | Production                    |
-| -------------- | ------------------------------- | ----------------------------- |
-| `DATABASE_URL` | Supabase transaction pooler URL | production project pooler URL |
-| `DATABASE_SSL` | `true`                          | `true`                        |
-| `APP_ENV`      | `preview`                       | `production`                  |
-| `NODE_ENV`     | `production`                    | `production`                  |
+| Variable       | Preview                                               | Production                    |
+| -------------- | ----------------------------------------------------- | ----------------------------- |
+| `DATABASE_URL` | `hoodtohood_api` role, transaction pooler (port 6543) | production project, same role |
+| `DATABASE_SSL` | `true`                                                | `true`                        |
+| `APP_ENV`      | `preview`                                             | `production`                  |
+| `NODE_ENV`     | `production`                                          | `production`                  |
 
 After a deployment, run `npm run smoke -- https://<deployment-url>`.
 

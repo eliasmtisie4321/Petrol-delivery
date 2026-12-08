@@ -1544,6 +1544,7 @@ Do not remove answered questions. Change their status to Answered and record the
 | 2026-12-08 | — (§7.3) | Stitch exports mapped to plan IDs: s1→S1, s2→S2, s3→S3, s4→S4, s6_order_details→S5, s7_profile_and_help→S6, s8→P1, s9→A1, s10→M1. Originals kept in `Stitch designs/`. | Claude (Phase 1) |
 | 2026-12-08 | QHTH-003 | npm workspaces; Vite + React + TS + Tailwind; Express + TS; node-pg-migrate (SQL); Vitest/Supertest; ESLint/Prettier; GitHub Actions. Database: Supabase Postgres used as plain Postgres behind the API. See `docs/decisions/0001-phase-1-stack.md`. | Claude (Phase 1) |
 | 2026-12-08 | QHTH-012 | Hosting: Vercel for client and API (serverless). Dev/preview database: Supabase project `hoodtohood-dev`, eu-west-2 (London), fake data only. Production project and domain to be decided before launch. | Claude (Phase 1) |
+| 2026-12-09 | — (Phase 1) | Owner asked Claude to finish Phase 1 unattended ("do everything… make what's best"). Claude created least-privilege database roles `hoodtohood_migrator` (migrations) and `hoodtohood_api` (API runtime) instead of using `postgres`, added `MIGRATION_DATABASE_URL`, and pinned Vercel functions to `lhr1` (London) next to the database. See `docs/decisions/0002-database-roles-and-region.md`. Pending owner review. | Claude (Phase 1) |
 
 ### 18.4 Scope change requests
 

@@ -20,13 +20,15 @@ Each file has two sections:
 ...exact reverse...
 ```
 
-| Command                               | What it does                                             |
-| ------------------------------------- | -------------------------------------------------------- |
-| `npm run db:migrate`                  | Apply all pending migrations to `DATABASE_URL` in `.env` |
-| `npm run db:migrate:down`             | Revert the most recent migration                         |
-| `npm run db:migrate:create -- <name>` | Create a new timestamped migration file                  |
+| Command                               | What it does                                                       |
+| ------------------------------------- | ------------------------------------------------------------------ |
+| `npm run db:migrate`                  | Apply all pending migrations to `MIGRATION_DATABASE_URL` in `.env` |
+| `npm run db:migrate:down`             | Revert the most recent migration                                   |
+| `npm run db:migrate:create -- <name>` | Create a new timestamped migration file                            |
 
-`DATABASE_URL` is read from the root `.env` file (or the shell environment in CI).
+The migration scripts read `MIGRATION_DATABASE_URL` from the root `.env` file. The API reads
+`DATABASE_URL`. For a plain local Postgres, both can hold the same value. CI runs
+`node-pg-migrate` directly against its own throwaway database using `DATABASE_URL`.
 
 ### Rules
 
@@ -42,11 +44,36 @@ Each file has two sections:
 | -------------------------- | ----- | -------------------------------------------------------------- |
 | `1765190000000_foundation` | 1     | `pgcrypto` extension and the `set_updated_at()` trigger helper |
 
-## Supabase notes
+## Database roles (Supabase)
 
-- Use the **session pooler** connection string (port 5432) for `npm run db:migrate`.
-- Use the **transaction pooler** connection string (port 6543) for the serverless API on Vercel.
-- Set `DATABASE_SSL=true` for Supabase.
+The app never connects as `postgres`. Each Supabase project has two dedicated roles, created
+once with [`setup/supabase-roles.sql`](setup/supabase-roles.sql):
+
+| Role                  | Used by                    | Can do                                                             |
+| --------------------- | -------------------------- | ------------------------------------------------------------------ |
+| `hoodtohood_migrator` | `npm run db:migrate*` only | Create and own schema objects in `public`                          |
+| `hoodtohood_api`      | The API (`DATABASE_URL`)   | Read/write rows in tables the migrator creates; no DDL; 8s timeout |
+
+- Default privileges give `hoodtohood_api` row access to every new table, sequence and function
+  that `hoodtohood_migrator` creates, so migrations do not need `GRANT` statements for the API.
+- Tables created by the migrator are **not** granted to Supabase's `anon` or `authenticated`
+  roles, so the Supabase Data API cannot see them.
+- `hoodtohood_api` can read `pgmigrations` but cannot change it.
+- Neither role is a superuser or has `BYPASSRLS`, so row-level security policies added in later
+  phases apply to the API.
+
+Pooler connection strings use the role name plus the project ref as the user, for example
+`hoodtohood_api.<project-ref>`. For `hoodtohood-dev` the pooler host is
+`aws-1-eu-west-2.pooler.supabase.com`.
+
+| Purpose                | Role                  | Port                      | Extra                |
+| ---------------------- | --------------------- | ------------------------- | -------------------- |
+| Migrations (local)     | `hoodtohood_migrator` | 5432 (session pooler)     | `?sslmode=no-verify` |
+| API, local             | `hoodtohood_api`      | 5432 or 6543              | `DATABASE_SSL=true`  |
+| API, Vercel serverless | `hoodtohood_api`      | 6543 (transaction pooler) | `DATABASE_SSL=true`  |
+
+To rotate a password, run `ALTER ROLE <role> PASSWORD '<new>'` in the Supabase SQL editor and
+update `.env` and the Vercel environment variable.
 
 ## Seeds
 

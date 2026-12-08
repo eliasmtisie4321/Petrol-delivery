@@ -20,8 +20,8 @@
     "test": "npm run test -w server && npm run test -w client",
     "build": "npm run build -w server && npm run build -w client",
     "check": "npm run lint && npm run format:check && npm run typecheck && npm run test && npm run build",
-    "db:migrate": "node-pg-migrate up --migrations-dir database/migrations --migration-file-language sql --envPath .env",
-    "db:migrate:down": "node-pg-migrate down --migrations-dir database/migrations --migration-file-language sql --envPath .env",
+    "db:migrate": "node-pg-migrate up --migrations-dir database/migrations --migration-file-language sql --envPath .env --database-url-var MIGRATION_DATABASE_URL",
+    "db:migrate:down": "node-pg-migrate down --migrations-dir database/migrations --migration-file-language sql --envPath .env --database-url-var MIGRATION_DATABASE_URL",
     "db:migrate:create": "node-pg-migrate create --migrations-dir database/migrations --migration-file-language sql",
     "smoke": "node scripts/smoke-test.mjs"
   },
