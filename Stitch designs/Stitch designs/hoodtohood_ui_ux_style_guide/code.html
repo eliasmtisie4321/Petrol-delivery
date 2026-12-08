@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HoodToHood UI/UX Style Guide</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Styling based strictly on Section 9:
+       Background: Clean white
+       Headings: Dark blue
+       Accent: Restrained teal
+       Body text: 16px, readable
+    */
+    :root {
+      --bg-white: #ffffff;
+      --heading-dark-blue: #0f2d4a; /* High contrast dark blue */
+      --accent-teal: #0d7685;       /* Restrained high-contrast teal */
+      --body-text: #1e293b;        /* High-contrast readable body text */
+      --secondary-btn-border: #94a3b8;
+    }
+  </style>
+</head>
+<body class="bg-white text-slate-800 antialiased min-h-screen selection:bg-teal-100 p-4 sm:p-6 max-w-md mx-auto flex flex-col gap-6">
+
+  <!-- Header Section -->
+  <header class="border-b border-slate-200 pb-4 pt-2">
+    <div class="inline-block px-2.5 py-1 rounded bg-slate-100 text-slate-600 text-xs font-medium tracking-wide uppercase mb-2">
+      Section 9 PRD Implementation
+    </div>
+    <h1 class="text-2xl font-bold tracking-tight" style="color: var(--heading-dark-blue);">
+      HoodToHood
+    </h1>
+    <p class="text-base text-slate-600 mt-1">
+      Visual Style Guide for mobile-first fuel delivery web application.
+    </p>
+  </header>
+
+  <!-- Notice Banner: Missing/Unspecified Tokens -->
+  <section class="rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900 flex flex-col gap-1.5 shadow-sm">
+    <div class="flex items-center gap-2 font-semibold text-amber-950">
+      <svg class="w-5 h-5 flex-shrink-0 text-amber-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+      </svg>
+      <span>Specification Status Notice</span>
+    </div>
+    <p class="text-xs text-amber-800 leading-relaxed">
+      Section 8.3 (Shared Components) is missing from the PRD. Exact hex codes, font families, type scales, and spacing standards are <strong>unspecified</strong> and flagged below as requiring official stakeholder confirmation. No unapproved brand colors or speculative component systems have been introduced.
+    </p>
+  </section>
+
+  <!-- 1. Design Personality & Principles -->
+  <section class="flex flex-col gap-3">
+    <h2 class="text-xl font-bold" style="color: var(--heading-dark-blue);">
+      1. Design Personality
+    </h2>
+    <div class="grid grid-cols-2 gap-2 text-sm">
+      <div class="p-3 border border-slate-200 rounded-md bg-white">
+        <span class="font-semibold block text-slate-900">Simple</span>
+        <span class="text-xs text-slate-500">Uncluttered layout, direct actions</span>
+      </div>
+      <div class="p-3 border border-slate-200 rounded-md bg-white">
+        <span class="font-semibold block text-slate-900">Trustworthy</span>
+        <span class="text-xs text-slate-500">Clear contrast, stable feel</span>
+      </div>
+      <div class="p-3 border border-slate-200 rounded-md bg-white">
+        <span class="font-semibold block text-slate-900">Mobile-First</span>
+        <span class="text-xs text-slate-500">Optimized for small screens</span>
+      </div>
+      <div class="p-3 border border-slate-200 rounded-md bg-white">
+        <span class="font-semibold block text-slate-900">Clean & Easy</span>
+        <span class="text-xs text-slate-500">Immediate cognitive clarity</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Colour Direction -->
+  <section class="flex flex-col gap-3 border-t border-slate-100 pt-5">
+    <div class="flex items-baseline justify-between">
+      <h2 class="text-xl font-bold" style="color: var(--heading-dark-blue);">
+        2. Colour Direction
+      </h2>
+      <span class="text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded">Strict 3-Tone Baseline</span>
+    </div>
+    <p class="text-sm text-slate-600">
+      Restricted strictly to the PRD mandate. Contrast compliant for accessibility. No secondary or tertiary brand tones added.
+    </p>
+
+    <div class="space-y-2.5">
+      <!-- Background Swatch -->
+      <div class="p-3 border border-slate-200 rounded-lg flex items-center justify-between bg-white">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded border border-slate-300 bg-white shadow-inner flex items-center justify-center text-[10px] text-slate-400">#FFF</div>
+          <div>
+            <div class="text-sm font-semibold text-slate-900">Clean White (Background)</div>
+            <div class="text-xs text-slate-500">PRD requirement: Clean white canvas</div>
+          </div>
+        </div>
+        <span class="text-[11px] font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">Specified</span>
+      </div>
+
+      <!-- Headings Dark Blue -->
+      <div class="p-3 border border-slate-200 rounded-lg flex items-center justify-between bg-white">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded shadow-inner" style="background-color: var(--heading-dark-blue);"></div>
+          <div>
+            <div class="text-sm font-semibold text-slate-900">Dark Blue (Headings)</div>
+            <div class="text-xs text-slate-500">Role: High contrast text & structure</div>
+          </div>
+        </div>
+        <div class="text-right">
+          <span class="text-[11px] font-medium text-amber-700 bg-amber-50 px-2 py-0.5 rounded block">Hex Unconfirmed</span>
+          <span class="text-[10px] text-slate-400">Sample: #0F2D4A</span>
+        </div>
+      </div>
+
+      <!-- Accent Restrained Teal -->
+      <div class="p-3 border border-slate-200 rounded-lg flex items-center justify-between bg-white">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded shadow-inner" style="background-color: var(--accent-teal);"></div>
+          <div>
+            <div class="text-sm font-semibold text-slate-900">Restrained Teal (Accent)</div>
+            <div class="text-xs text-slate-500">Role: Primary action highlight & emphasis</div>
+          </div>
+        </div>
+        <div class="text-right">
+          <span class="text-[11px] font-medium text-amber-700 bg-amber-50 px-2 py-0.5 rounded block">Hex Unconfirmed</span>
+          <span class="text-[10px] text-slate-400">Sample: #0D7685</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Typography -->
+  <section class="flex flex-col gap-3 border-t border-slate-100 pt-5">
+    <div class="flex items-baseline justify-between">
+      <h2 class="text-xl font-bold" style="color: var(--heading-dark-blue);">
+        3. Typography Rules
+      </h2>
+      <span class="text-xs text-amber-700 bg-amber-50 px-2 py-0.5 rounded font-medium">Font Family Unspecified</span>
+    </div>
+
+    <div class="p-4 border border-slate-200 rounded-lg space-y-4 bg-white">
+      <div>
+        <span class="text-xs uppercase tracking-wider text-slate-400 font-semibold block mb-1">Heading Rule (Dark Blue)</span>
+        <div class="text-xl font-bold leading-tight" style="color: var(--heading-dark-blue);">
+          Fast fuel delivery direct to your location.
+        </div>
+      </div>
+
+      <div class="pt-3 border-t border-slate-100">
+        <div class="flex justify-between items-center mb-1">
+          <span class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Body Copy Rule</span>
+          <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded">Target: 16px</span>
+        </div>
+        <!-- Explicit 16px body text as mandated -->
+        <p class="text-[16px] leading-relaxed text-slate-800">
+          Request on-demand fuel directly through your mobile browser. Simple pricing, dependable delivery windows, and clear service status updates.
+        </p>
+      </div>
+
+      <div class="pt-2 text-xs text-slate-500 bg-slate-50 p-2.5 rounded">
+        <strong>Copy principle:</strong> Simple, understandable, and free of unnecessary terminology. Readable font-family to be confirmed by project stakeholders.
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Action & Button Hierarchy -->
+  <section class="flex flex-col gap-3 border-t border-slate-100 pt-5">
+    <div class="flex items-baseline justify-between">
+      <h2 class="text-xl font-bold" style="color: var(--heading-dark-blue);">
+        4. Button Hierarchy
+      </h2>
+      <span class="text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded">Explicit PRD Rules</span>
+    </div>
+    <p class="text-sm text-slate-600">
+      Direct comparison demonstrating the required prominence rule: <em>"Order Fuel"</em> must be the most prominent action; <em>"Mechanic assistance"</em> must remain visually secondary.
+    </p>
+
+    <div class="p-4 border border-slate-200 rounded-lg space-y-4 bg-white">
+      <!-- Most Prominent Action -->
+      <div class="space-y-1.5">
+        <div class="flex justify-between items-center">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Primary / Most Prominent Action</span>
+          <span class="text-[11px] font-semibold text-emerald-800 bg-emerald-100 px-2 py-0.2 rounded">Highest Priority</span>
+        </div>
+        <!-- Clear, full-width touch-friendly button using restrained teal accent -->
+        <button type="button" class="w-full py-3.5 px-5 rounded-lg text-white font-semibold text-base shadow-sm active:opacity-90 transition-opacity flex items-center justify-center gap-2 cursor-pointer" style="background-color: var(--accent-teal);">
+          <span>Order Fuel</span>
+        </button>
+        <p class="text-[12px] text-slate-500 text-center">Touch target ≥ 48px height, high visual weight.</p>
+      </div>
+
+      <!-- Secondary Action -->
+      <div class="space-y-1.5 pt-2 border-t border-slate-100">
+        <div class="flex justify-between items-center">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Secondary Action</span>
+          <span class="text-[11px] font-medium text-slate-600 bg-slate-100 px-2 py-0.2 rounded">Visually Secondary</span>
+        </div>
+        <!-- Subordinated button: clean outline/muted treatment, not competing with Order Fuel -->
+        <button type="button" class="w-full py-3 px-5 rounded-lg text-slate-700 font-medium text-base border border-slate-300 bg-white active:bg-slate-50 transition-colors flex items-center justify-center gap-2 cursor-pointer">
+          <span>Mechanic assistance</span>
+        </button>
+        <p class="text-[12px] text-slate-500 text-center">Subordinated appearance to avoid competing with fuel orders.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Accessibility & Responsive Principles -->
+  <section class="flex flex-col gap-3 border-t border-slate-100 pt-5">
+    <h2 class="text-xl font-bold" style="color: var(--heading-dark-blue);">
+      5. Accessibility & Responsive Guidelines
+    </h2>
+
+    <div class="space-y-2.5 text-sm">
+      <div class="p-3 border border-slate-200 rounded-lg flex items-start gap-3 bg-white">
+        <div class="w-2 h-2 rounded-full mt-1.5 flex-shrink-0" style="background-color: var(--accent-teal);"></div>
+        <div>
+          <strong class="text-slate-900 block">High Contrast Compliance</strong>
+          <span class="text-xs text-slate-600">Dark blue text and teal interactive elements exceed WCAG AA contrast standards against clean white (#FFFFFF).</span>
+        </div>
+      </div>
+
+      <div class="p-3 border border-slate-200 rounded-lg flex items-start gap-3 bg-white">
+        <div class="w-2 h-2 rounded-full mt-1.5 flex-shrink-0" style="background-color: var(--accent-teal);"></div>
+        <div>
+          <strong class="text-slate-900 block">Mobile-First Touch Architecture</strong>
+          <span class="text-xs text-slate-600">Controls scale comfortably for single-hand mobile use with generous tap targets (minimum 44–48px).</span>
+        </div>
+      </div>
+
+      <div class="p-3 border border-slate-200 rounded-lg flex items-start gap-3 bg-white">
+        <div class="w-2 h-2 rounded-full mt-1.5 flex-shrink-0" style="background-color: var(--accent-teal);"></div>
+        <div>
+          <strong class="text-slate-900 block">Lightweight Web Performance</strong>
+          <span class="text-xs text-slate-600">Designed as a responsive web app for slower mobile data connections: zero unnecessary heavy graphic assets or font bloat.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Design Token Audit Table (Required Confirmation) -->
+  <section class="flex flex-col gap-3 border-t border-slate-100 pt-5 pb-6">
+    <h2 class="text-xl font-bold" style="color: var(--heading-dark-blue);">
+      6. Token Audit & Confirmation Checklist
+    </h2>
+    <p class="text-xs text-slate-600">
+      Items requiring stakeholder approval prior to comprehensive UI development:
+    </p>
+
+    <div class="border border-slate-200 rounded-lg overflow-hidden text-xs">
+      <table class="w-full text-left border-collapse">
+        <thead class="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200">
+          <tr>
+            <th class="p-2.5">Item</th>
+            <th class="p-2.5">PRD Spec</th>
+            <th class="p-2.5">Status</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100 bg-white">
+          <tr>
+            <td class="p-2.5 font-medium text-slate-900">Background</td>
+            <td class="p-2.5 text-slate-600">Clean white</td>
+            <td class="p-2.5"><span class="text-emerald-700 font-semibold">Approved</span></td>
+          </tr>
+          <tr>
+            <td class="p-2.5 font-medium text-slate-900">Heading Color</td>
+            <td class="p-2.5 text-slate-600">Dark blue (no hex)</td>
+            <td class="p-2.5"><span class="text-amber-700 font-semibold">Needs Hex Code</span></td>
+          </tr>
+          <tr>
+            <td class="p-2.5 font-medium text-slate-900">Accent Color</td>
+            <td class="p-2.5 text-slate-600">Restrained teal (no hex)</td>
+            <td class="p-2.5"><span class="text-amber-700 font-semibold">Needs Hex Code</span></td>
+          </tr>
+          <tr>
+            <td class="p-2.5 font-medium text-slate-900">Body Typography</td>
+            <td class="p-2.5 text-slate-600">Target 16px body text</td>
+            <td class="p-2.5"><span class="text-emerald-700 font-semibold">Size Approved</span></td>
+          </tr>
+          <tr>
+            <td class="p-2.5 font-medium text-slate-900">Font Family</td>
+            <td class="p-2.5 text-slate-600">"Readable" (unspecified)</td>
+            <td class="p-2.5"><span class="text-amber-700 font-semibold">Needs Family Selection</span></td>
+          </tr>
+          <tr>
+            <td class="p-2.5 font-medium text-slate-900">Spacing & Scale</td>
+            <td class="p-2.5 text-slate-600">Not specified in Section 9</td>
+            <td class="p-2.5"><span class="text-amber-700 font-semibold">Needs Section 8.3</span></td>
+          </tr>
+          <tr>
+            <td class="p-2.5 font-medium text-slate-900">Components / Icons</td>
+            <td class="p-2.5 text-slate-600">Omitted (Section 8.3 missing)</td>
+            <td class="p-2.5"><span class="text-amber-700 font-semibold">Pending PRD Update</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</body>
+</html>
